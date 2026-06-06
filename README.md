@@ -1,16 +1,19 @@
-# su26-ai301-contribution
-# Contribution [#]: [Issue Title]
+from pathlib import Path
 
-**Contribution Number:** [1 / 2 / 3]  
-**Student:** [Your Name]  
-**Issue:** [GitHub issue link]  
-**Status:** [Phase I / Phase II / Phase III / Phase IV] [In Progress / Complete]
+content = """# Contribution 1: Add `preferred_pickup_distance_from_top` Attribute to Resources
+
+**Contribution Number:** 1  
+**Student:** Hede Yang  
+**Issue:** https://github.com/PyLabRobot/pylabrobot/issues/719  
+**Status:** Phase I — In Progress
 
 ---
 
 ## Why I Chose This Issue
 
-[1-2 paragraphs explaining why this issue interests you, how it matches your skills/learning goals, what you hope to learn]
+I chose this issue because it is a focused feature request that is small enough for a first open-source contribution while still requiring me to understand how a real Python codebase is structured. PyLabRobot represents laboratory equipment and other objects as reusable `Resource` instances. This issue asks for a resource-level default that can later be used to make robotic arm movements more consistent and easier to configure.
+
+This task matches my current learning goals because it involves object-oriented Python, API design, serialization, backward compatibility, and unit testing. I hope to learn how to trace a feature through an existing codebase, make the smallest appropriate change, and submit a well-tested pull request.
 
 ---
 
@@ -18,142 +21,23 @@
 
 ### Problem Description
 
-[In your own words, what's broken or missing?]
+The base `Resource` class currently supports a `preferred_pickup_location`, which can store a full coordinate for where a robotic gripper should pick up a resource. However, resources do not currently have a `preferred_pickup_distance_from_top` attribute.
+
+The missing attribute makes it harder to define a simple resource-specific default for robotic arm pickup movements. Different resources may need to be gripped at different vertical distances below their top surfaces. Without a dedicated attribute, downstream robotic arm logic cannot easily use a smart default on a resource-by-resource basis.
 
 ### Expected Behavior
 
-[What should happen?]
+A `Resource` should optionally store a `preferred_pickup_distance_from_top` value. The value should be available on the resource instance and should remain available after the resource is serialized and deserialized.
 
-### Current Behavior
+A likely interface is:
 
-[What actually happens?]
+```python
+resource = Resource(
+  name="example",
+  size_x=10,
+  size_y=10,
+  size_z=10,
+  preferred_pickup_distance_from_top=2.5,
+)
 
-### Affected Components
-
-[Which parts of the codebase are involved?]
-
----
-
-## Reproduction Process
-
-### Environment Setup
-
-[Notes on setting up your local development environment - challenges you faced, how you solved them]
-
-### Steps to Reproduce
-
-1. [Step 1]
-2. [Step 2]
-3. [Observed result]
-
-### Reproduction Evidence
-
-- **Commit showing reproduction:** [Link to commit in your fork]
-- **Screenshots/logs:** [If applicable]
-- **My findings:** [What you discovered during reproduction]
-
----
-
-## Solution Approach
-
-### Analysis
-
-[Your analysis of the root cause - what's causing the issue?]
-
-### Proposed Solution
-
-[High-level description of your fix approach]
-
-### Implementation Plan
-
-Using UMPIRE framework (adapted):
-
-**Understand:** [Restate the problem]
-
-**Match:** [What similar patterns/solutions exist in the codebase?]
-
-**Plan:** [Step-by-step implementation plan]
-1. [Modify file X to do Y]
-2. [Add function Z]
-3. [Update tests]
-
-**Implement:** [Link to your branch/commits as you work]
-
-**Review:** [Self-review checklist - does it follow the project's contribution guidelines?]
-
-**Evaluate:** [How will you verify it works?]
-
----
-
-## Testing Strategy
-
-### Unit Tests
-
-- [ ] Test case 1: [Description]
-- [ ] Test case 2: [Description]
-- [ ] Test case 3: [Description]
-
-### Integration Tests
-
-- [ ] Integration scenario 1
-- [ ] Integration scenario 2
-
-### Manual Testing
-
-[What you tested manually and results]
-
----
-
-## Implementation Notes
-
-### Week [X] Progress
-
-[What you built this week, challenges faced, decisions made]
-
-### Week [Y] Progress
-
-[Continue documenting as you work]
-
-### Code Changes
-
-- **Files modified:** [List]
-- **Key commits:** [Links to important commits]
-- **Approach decisions:** [Why you chose certain approaches]
-
----
-
-## Pull Request
-
-**PR Link:** [GitHub PR URL when submitted]
-
-**PR Description:** [Draft or final PR description - much of the content above can be adapted]
-
-**Maintainer Feedback:**
-- [Date]: [Summary of feedback received]
-- [Date]: [How you addressed it]
-
-**Status:** [Awaiting review / Iterating / Approved / Merged]
-
----
-
-## Learnings & Reflections
-
-### Technical Skills Gained
-
-[What you learned technically]
-
-### Challenges Overcome
-
-[What was hard and how you solved it]
-
-### What I'd Do Differently Next Time
-
-[Reflection on your process]
-
----
-
-## Resources Used
-
-- [Link to helpful documentation]
-- [Tutorial or Stack Overflow post that helped]
-- [GitHub issues or discussions that helped]
+assert resource.preferred_pickup_distance_from_top == 2.5
