@@ -1,6 +1,6 @@
 from pathlib import Path
 
-content = """# Contribution 1: Add `preferred_pickup_distance_from_top` Attribute to Resources
+content = # Contribution 1: Add `preferred_pickup_distance_from_top` Attribute to Resources
 
 **Contribution Number:** 1  
 **Student:** Hede Yang  
